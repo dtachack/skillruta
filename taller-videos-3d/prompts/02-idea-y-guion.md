@@ -1,0 +1,3 @@
+# 2 · La idea y el guion
+
+> Quiero un Short sobre: [TU TEMA]. Formato: [historia con personaje | pieza por pieza]. Proponme tres ideas concretas. Si es una historia, que sea real y con datos que se puedan comprobar; si es pieza por pieza, que termine en algo grande y visible. Cuando elija una, escribe el guion en guiones/<nombre>.md como el ejemplo: de 40 a 60 segundos, frases cortas, números en palabras (en pieza por pieza, la última frase empalma con el título para el bucle; en historia, empieza directo con la acción, sin presentación). Incluye la lista de planos y, si hay datos, de dónde salen. Enséñamelo antes de seguir.

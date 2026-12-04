@@ -1,0 +1,30 @@
+{
+  "name": "taller-videos-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plantilla para hacer Shorts 3D «pieza por pieza» con Claude Code y tu propia voz",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "render": "node voz/render.mjs",
+    "voz:borrador": "node voz/borrador.mjs",
+    "voz:elevenlabs": "node voz/elevenlabs.mjs",
+    "voz:chatterbox": "node voz/chatterbox.mjs",
+    "revisar": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.507",
+    "@remotion/three": "4.0.507",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.507",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/three": "0.170.0",
+    "typescript": "5.9.3"
+  }
+}

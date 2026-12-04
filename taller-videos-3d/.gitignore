@@ -1,0 +1,9 @@
+node_modules/
+out/
+.env
+.venv-voz/
+voz/mi-voz*.wav
+voz/tmp/
+.DS_Store
+public/voces/*
+!public/voces/.gitkeep

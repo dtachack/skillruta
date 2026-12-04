@@ -1,0 +1,18 @@
+{
+  "_nota": "Pronunciación para ElevenLabs (tu voz clonada dice bien los nombres en inglés; aquí solo lo que hace falta). Si existe, elevenlabs.mjs usa este archivo en vez de pronunciacion.json.",
+  "IA": "ía",
+  "API": "ápi",
+  "RAM": "ram",
+  "CLAUDE": "Claude",
+  "md": "eme de",
+  "Chatterbox": "cháterbox",
+  "Resemble": "risémbol",
+  "ElevenLabs": "íleven labs",
+  "FFmpeg": "efe efe em peg",
+  "opusplan": "opus plan",
+  "clear": "clir",
+  "effort": "éfort",
+  "model": "módel",
+  "Node": "noud",
+  "Ricks": "riks"
+}
