@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voz gratis · Skillruta</title>
+<link rel="icon" href="/marca/logo-skillruta.png">
+<style>
+  @font-face { font-family: "Outfit"; src: url("/marca/Outfit-Variable.ttf") format("truetype"); font-weight: 100 900; }
+  :root { --fondo:#FAF7F2; --tarjeta:#FFFFFF; --texto:#1F1B16; --suave:#7A7065; --marca:#FF6A2B; --oscuro:#1D2126; --verde:#2FB37A; --linea:#E9E2D8; --rojo:#C2373C; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--texto); }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 20px 40px; }
+
+  /* cabecera */
+  .cabecera { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom: 26px; }
+  .marca { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+  .logo { width:58px; height:58px; flex:none; filter: drop-shadow(0 8px 18px rgba(255,106,43,.25)); }
+  .logo .ruta { stroke-dasharray: 60; stroke-dashoffset: 60; animation: ruta 4s ease-in-out infinite; }
+  .logo .p1, .logo .p2, .logo .p3 { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: punto 4s ease-in-out infinite; }
+  .logo .p2 { animation-delay: .35s; } .logo .p3 { animation-delay: .7s; }
+  .logo .brillo { animation: brillo 4s ease-in-out infinite; }
+  @keyframes ruta { 0% { stroke-dashoffset: 60; } 30%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+  @keyframes punto { 0%, 8% { transform: scale(0); } 20% { transform: scale(1.35); } 28%, 82% { transform: scale(1); } 95%, 100% { transform: scale(0); } }
+  @keyframes brillo { 0%, 100% { opacity: .1; } 50% { opacity: .22; } }
+  .titulo { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+  .titulo span { color: var(--marca); }
+  .lema { color: var(--suave); font-size: 15px; margin-top: 5px; }
+  .autor { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; background: var(--tarjeta); border-radius: 40px; padding: 6px 16px 6px 6px; box-shadow: 0 8px 24px rgba(60,40,20,.08), 0 0 0 1px var(--linea); transition: transform .2s; }
+  .autor:hover { transform: translateY(-2px); }
+  .cara { position:relative; width:52px; height:52px; flex:none; }
+  .cara img { width:52px; height:52px; border-radius:50%; display:block; border: 3px solid var(--marca); animation: flota 3.2s ease-in-out infinite; }
+  .cara::after { content:""; position:absolute; inset:-3px; border-radius:50%; border:2px solid var(--marca); opacity:0; animation: onda 3.2s ease-out infinite; }
+  .autor:hover .cara img { animation: saluda .6s ease-in-out 2; }
+  @keyframes flota { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-3deg); } }
+  @keyframes onda { 0% { transform: scale(1); opacity:.6; } 70%, 100% { transform: scale(1.35); opacity:0; } }
+  @keyframes saluda { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-12deg); } 70% { transform: rotate(10deg); } }
+  .autor small { display:block; color: var(--suave); font-size: 12px; }
+  .autor b { font-size: 15px; }
+
+  .tarjeta { background: var(--tarjeta); border-radius: 18px; padding: 24px; margin-bottom: 18px; box-shadow: 0 12px 34px rgba(60,40,20,0.08), 0 0 0 1px var(--linea); }
+  .paso { display:flex; align-items:center; gap:12px; font-weight:700; font-size:19px; margin-bottom:14px; }
+  .num { width:32px; height:32px; border-radius:16px; background: var(--marca); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; flex:none; transition: background .3s; }
+  .num.ok { background: var(--verde); }
+  .fila { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  button, .boton { font-family: inherit; border:0; border-radius:12px; padding:12px 18px; font-size:16px; font-weight:700; cursor:pointer; background:#F1ECE4; color:var(--texto); text-decoration:none; display:inline-block; }
+  button:hover:not(:disabled), .boton:hover { filter: brightness(.96); }
+  button.principal { background: var(--marca); color:#fff; font-size:18px; padding:14px 26px; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.grabando { background:#E5484D; color:#fff; animation: late 1.2s ease-in-out infinite; }
+  @keyframes late { 50% { filter: brightness(1.15); } }
+  input[type=file] { display:none; }
+  textarea { width:100%; min-height:150px; border-radius:12px; border:1px solid var(--linea); padding:14px; font: inherit; font-size:17px; resize: vertical; }
+  textarea:focus, select:focus { outline: 2px solid var(--marca); outline-offset: 1px; }
+  .nota { color: var(--suave); font-size:14px; margin-top:8px; }
+  .ajuste { display:grid; grid-template-columns: 170px 1fr 48px; gap:12px; align-items:center; margin:10px 0 0; }
+  .ajuste small { grid-column: 2 / 4; color: var(--suave); font-size: 13px; margin-top: -6px; }
+  input[type=range] { accent-color: var(--marca); width:100%; }
+  audio { width:100%; margin-top:12px; }
+  .barra { height:12px; border-radius:6px; background:#F1ECE4; overflow:hidden; margin-top:16px; display:none; }
+  .barra div { height:100%; width:0; background: var(--marca); transition: width .8s ease; }
+  .barra.cargando div { width: 30% !important; animation: vaiven 1.4s ease-in-out infinite; }
+  @keyframes vaiven { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+  .estado { margin-top:10px; color: var(--suave); min-height: 22px; font-variant-numeric: tabular-nums; }
+  .error { color: var(--rojo); }
+  .alerta { display:none; background:#FDECEC; color:#8E2328; border-radius:14px; padding:14px 16px; margin-bottom:18px; font-size:15px; }
+  .alerta b { display:block; margin-bottom:4px; }
+  .lista .item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--linea); }
+  .lista .item:last-child { border-bottom: 0; }
+  .lista .item span { flex:1; font-size:14px; color: var(--suave); }
+  .lista audio { margin:0; height:36px; flex: 2; }
+  .lista a { color: var(--marca); font-weight:700; text-decoration:none; font-size:14px; }
+  .aviso { background:#FFF3EC; border-radius:12px; padding:12px 14px; font-size:14px; color:#8A4A2A; margin-top:14px; }
+  select { border-radius:10px; padding:8px; border:1px solid var(--linea); font: inherit; background:#fff; }
+  footer { text-align:center; color: var(--suave); font-size: 14px; padding: 10px 0 30px; }
+  footer a { color: var(--marca); font-weight: 700; text-decoration: none; }
+  footer img { width: 22px; height: 22px; border-radius: 6px; vertical-align: -6px; margin-right: 6px; }
+  @media (max-width: 620px) {
+    .cabecera { flex-direction: column; align-items: flex-start; }
+    .ajuste { grid-template-columns: 1fr 48px; } .ajuste label { grid-column: 1 / 3; } .ajuste small { grid-column: 1 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .logo .ruta { stroke-dashoffset: 0; } .logo .p1, .logo .p2, .logo .p3 { transform: scale(1); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="cabecera">
+    <a class="marca" href="https://www.youtube.com/@skillruta" target="_blank" rel="noopener" title="Skillruta en YouTube">
+      <!-- logo de Skillruta: la S y la ruta de tres puntos, que se dibuja en bucle -->
+      <svg class="logo" viewBox="0 0 64 64" aria-label="Skillruta">
+        <defs><radialGradient id="luz" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#5A2C17"/><stop offset="1" stop-color="#16181C"/></radialGradient></defs>
+        <rect width="64" height="64" rx="15" fill="url(#luz)"/>
+        <circle class="brillo" cx="32" cy="27" r="20" fill="#FF6A2B" opacity=".12"/>
+        <text x="32" y="38" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="500" font-size="30" fill="#F3EEE7">S</text>
+        <line class="ruta" x1="19" y1="50" x2="45" y2="50" stroke="#FF6A2B" stroke-width="2.6" stroke-linecap="round"/>
+        <circle class="p1" cx="19" cy="50" r="3.2" fill="#FF6A2B"/>
+        <circle class="p2" cx="32" cy="50" r="3.2" fill="#FF6A2B"/>
+        <circle class="p3" cx="45" cy="50" r="3.2" fill="#FF6A2B"/>
+      </svg>
+      <div>
+        <div class="titulo">Tu voz <span>gratis</span></div>
+        <div class="lema">En tu computador, con Chatterbox. Nada se sube a internet.</div>
+      </div>
+    </a>
+    <a class="autor" href="https://www.youtube.com/@skillruta" target="_blank" rel="noopener">
+      <div class="cara"><img src="/marca/caricatura.png" alt="Skillruta"></div>
+      <div><small>Elaborado por</small><b>Skillruta</b></div>
+    </a>
+  </header>
+
+  <div class="alerta" id="alerta"></div>
+
+  <section class="tarjeta">
+    <div class="paso"><div class="num" id="n1">1</div>Tu voz de referencia</div>
+    <div class="fila">
+      <label class="boton" for="archivo">Subir un audio</label>
+      <input id="archivo" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm">
+      <button id="grabar">● Grabar</button>
+      <span id="nombreRef" class="nota"></span>
+    </div>
+    <audio id="ref" controls hidden></audio>
+    <p class="nota">Entre 10 y 20 segundos, en un cuarto callado, hablando como hablas en tus videos. Sirve wav, mp3 o m4a.</p>
+    <div class="aviso">Usa solo <b>tu propia voz</b>. Clonar la voz de otra persona sin su permiso puede ser ilegal.</div>
+  </section>
+
+  <section class="tarjeta">
+    <div class="paso"><div class="num" id="n2">2</div>El texto</div>
+    <textarea id="texto" maxlength="5000" placeholder="Escribe aquí lo que quieres que diga tu voz. Los números, mejor en palabras: «dos mil veintiséis»."></textarea>
+    <p class="nota" id="cuenta">0 caracteres · máximo 5000 · se lee frase por frase</p>
+    <div class="ajuste"><label for="emocion">Emoción</label><input id="emocion" type="range" min="0.25" max="1.5" step="0.05" value="0.5"><span id="vEmocion">0.5</span>
+      <small>0,5 suena natural. Más alto: más expresiva y más rápida.</small></div>
+    <div class="ajuste"><label for="parecido">Ritmo y parecido</label><input id="parecido" type="range" min="0" max="1" step="0.05" value="0.5"><span id="vParecido">0.5</span>
+      <small>Si tu voz de referencia es rápida, bájalo a 0,3.</small></div>
+    <div class="ajuste"><label for="idioma">Idioma</label>
+      <select id="idioma"><option value="es" selected>Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select><span></span></div>
+  </section>
+
+  <section class="tarjeta">
+    <div class="paso"><div class="num" id="n3">3</div>Generar</div>
+    <button id="generar" class="principal" disabled>Generar con mi voz</button>
+    <span class="nota" id="falta" style="margin-left:10px">Falta tu voz y el texto.</span>
+    <div class="barra" id="barra"><div></div></div>
+    <div class="estado" id="estado" aria-live="polite"></div>
+    <audio id="resultado" controls hidden></audio>
+    <div class="fila" style="margin-top:10px"><a id="descargar" class="boton" hidden download>Descargar wav</a></div>
+  </section>
+
+  <section class="tarjeta">
+    <div class="paso">Tus audios</div>
+    <div class="lista" id="historial"><span class="nota">Todavía no hay audios. Se guardan en la carpeta «audios».</span></div>
+  </section>
+</main>
+<footer>
+  <img src="/marca/logo-skillruta.png" alt="">Elaborado por <a href="https://www.youtube.com/@skillruta" target="_blank" rel="noopener">Skillruta</a> · el tutorial está en YouTube · modelo: Chatterbox de Resemble AI (MIT)
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let vozWav = null; // data URL del audio de referencia, ya convertido a wav
+let generando = false;
+
+const mostrarError = (donde, mensaje) => { $(donde).innerHTML = ""; const s = document.createElement("span"); s.className = "error"; s.textContent = mensaje; $(donde).appendChild(s); };
+
+// Pide algo al servidor y, si el portal se cerró, lo dice en palabras sencillas.
+async function pedir(url, opciones) {
+  let r;
+  try { r = await fetch(url, opciones); }
+  catch { throw new Error("El portal se cerró o se cayó. Vuelve a abrir iniciar.sh (o iniciar.bat) y recarga esta página."); }
+  let datos = {};
+  try { datos = await r.json(); } catch { /* respuesta vacía */ }
+  if (!r.ok) throw new Error(datos.error || `El portal respondió con un error (${r.status}).`);
+  return datos;
+}
+
+// Convierte cualquier audio que el navegador sepa leer (mp3, m4a, webm…) a wav mono de 16 bits.
+async function aWav(blob) {
+  const ctx = new AudioContext();
+  try {
+    const datos = await ctx.decodeAudioData(await blob.arrayBuffer());
+    // estéreo → mono mezclando los canales (no solo el izquierdo)
+    const canal = new Float32Array(datos.length);
+    for (let c = 0; c < datos.numberOfChannels; c++) {
+      const d = datos.getChannelData(c);
+      for (let i = 0; i < d.length; i++) canal[i] += d[i] / datos.numberOfChannels;
+    }
+    const sr = datos.sampleRate;
+    const buf = new ArrayBuffer(44 + canal.length * 2);
+    const v = new DataView(buf);
+    const txt = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    txt(0, "RIFF"); v.setUint32(4, 36 + canal.length * 2, true); txt(8, "WAVE"); txt(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+    v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); txt(36, "data");
+    v.setUint32(40, canal.length * 2, true);
+    for (let i = 0; i < canal.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, canal[i])) * 0x7fff, true);
+    return { wav: new Blob([buf], { type: "audio/wav" }), segundos: datos.duration };
+  } finally { ctx.close(); }
+}
+
+async function usarReferencia(blob, nombre) {
+  $("nombreRef").textContent = "Leyendo el audio…";
+  try {
+    const { wav, segundos } = await aWav(blob);
+    if (segundos < 3) { vozWav = null; revisar(); return mostrarError("nombreRef", `Dura ${segundos.toFixed(1)} s: necesito al menos 3, mejor entre 10 y 20.`); }
+    vozWav = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(wav); });
+    $("ref").src = URL.createObjectURL(wav); $("ref").hidden = false;
+    let nota = `${nombre} · ${segundos.toFixed(1)} s`;
+    if (segundos < 8) nota += " · mejor si dura más de 10 s";
+    if (segundos > 40) nota += " · es largo: el modelo solo usa los primeros segundos";
+    $("nombreRef").textContent = nota;
+  } catch {
+    vozWav = null;
+    mostrarError("nombreRef", "No pude leer ese audio. Prueba con un wav o un mp3.");
+  }
+  revisar();
+}
+
+$("archivo").onchange = (e) => { const f = e.target.files[0]; if (f) usarReferencia(f, f.name); e.target.value = ""; };
+
+let grabadora = null, trozos = [];
+$("grabar").onclick = async () => {
+  if (grabadora) { grabadora.stop(); return; }
+  let flujo;
+  // sin los filtros del navegador: la supresión de ruido y el control de volumen dejan la voz «robotizada»,
+  // y el clon copia ese sonido
+  const limpio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
+  try { flujo = await navigator.mediaDevices.getUserMedia({ audio: limpio }); }
+  catch { return mostrarError("nombreRef", "No tengo permiso para usar el micrófono. Dale permiso en el navegador o sube un audio."); }
+  grabadora = new MediaRecorder(flujo, { audioBitsPerSecond: 256000 }); trozos = [];
+  grabadora.ondataavailable = (e) => trozos.push(e.data);
+  grabadora.onstop = () => {
+    flujo.getTracks().forEach((t) => t.stop());
+    usarReferencia(new Blob(trozos), "grabación");
+    grabadora = null; $("grabar").textContent = "● Grabar"; $("grabar").classList.remove("grabando");
+  };
+  grabadora.start(); $("grabar").textContent = "■ Parar"; $("grabar").classList.add("grabando");
+  $("nombreRef").textContent = "Grabando… habla como en tus videos y pulsa Parar.";
+};
+
+let instalacionOk = true;
+function revisar() {
+  const texto = $("texto").value.trim();
+  $("n1").classList.toggle("ok", !!vozWav);
+  $("n2").classList.toggle("ok", !!texto);
+  $("generar").disabled = generando || !instalacionOk || !(vozWav && texto);
+  const falta = [!vozWav && "tu voz", !texto && "el texto"].filter(Boolean);
+  $("falta").textContent = generando ? "" : !instalacionOk ? "Arregla la instalación (arriba)." : falta.length ? `Falta ${falta.join(" y ")}.` : `≈ ${Math.max(1, Math.round(texto.length / 15))} s de audio`;
+}
+$("texto").oninput = () => { $("cuenta").textContent = `${$("texto").value.length} caracteres · máximo 5000 · se lee frase por frase`; revisar(); };
+$("emocion").oninput = () => ($("vEmocion").textContent = $("emocion").value);
+$("parecido").oninput = () => ($("vParecido").textContent = $("parecido").value);
+
+const tiempo = (s) => s < 60 ? `${Math.max(5, Math.round(s / 5) * 5)} s` : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`;
+
+function pintarProblemas(problemas) {
+  instalacionOk = !problemas.length;
+  const a = $("alerta");
+  a.style.display = problemas.length ? "block" : "none";
+  a.innerHTML = problemas.length ? "<b>Hay un problema con la instalación</b>" : "";
+  problemas.forEach((p) => { const d = document.createElement("div"); d.textContent = `· ${p}`; a.appendChild(d); });
+  revisar();
+}
+
+async function seguir() {
+  let e;
+  try { e = await pedir("/estado"); } catch { return; }
+  const barra = $("barra");
+  barra.classList.toggle("cargando", e.fase !== "leyendo");
+  if (e.porcentaje != null) barra.firstElementChild.style.width = `${e.porcentaje}%`;
+  if (e.fase === "leyendo") {
+    const falta = e.restante == null ? "calculando el tiempo que falta…" : `faltan unos ${tiempo(e.restante)}`;
+    $("estado").textContent = `${e.porcentaje ?? 0} % · frase ${Math.min(e.hecho + 1, e.total)} de ${e.total} · ${falta}`;
+  } else if (e.fase !== "listo") {
+    $("estado").textContent = `${e.fase[0].toUpperCase()}${e.fase.slice(1)}…`;
+  }
+}
+
+$("generar").onclick = async () => {
+  generando = true; revisar(); $("n3").classList.remove("ok");
+  $("barra").style.display = "block"; $("barra").classList.add("cargando"); $("barra").firstElementChild.style.width = "0";
+  $("resultado").hidden = true; $("descargar").hidden = true; $("estado").textContent = "Empezando…";
+  const reloj = setInterval(seguir, 1000);
+  const inicio = Date.now();
+  try {
+    const d = await pedir("/generar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      voz: vozWav, texto: $("texto").value, emocion: +$("emocion").value, parecido: +$("parecido").value, idioma: $("idioma").value,
+    }) });
+    $("resultado").src = d.audio; $("resultado").hidden = false;
+    $("descargar").href = d.audio; $("descargar").hidden = false;
+    $("estado").textContent = `Listo: ${d.segundos} s de audio en ${tiempo((Date.now() - inicio) / 1000)}. Escúchalo aquí abajo.`;
+    $("n3").classList.add("ok");
+    cargarHistorial();
+  } catch (e) {
+    mostrarError("estado", e.message);
+  } finally {
+    clearInterval(reloj); generando = false;
+    $("barra").style.display = "none"; $("barra").classList.remove("cargando"); revisar();
+  }
+};
+
+async function cargarHistorial() {
+  let lista;
+  try { lista = await pedir("/historial"); } catch { return; }
+  if (!lista.length) return;
+  const fecha = (n) => { const m = n.match(/(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/); return m ? `${m[3]}/${m[2]} ${m[4]}:${m[5]}` : n; };
+  $("historial").innerHTML = lista.map((n) => `<div class="item"><span>${fecha(n)}</span><audio controls preload="none" src="/audios/${n}"></audio><a href="/audios/${n}" download>Descargar</a></div>`).join("");
+}
+
+(async () => {
+  try { pintarProblemas((await pedir("/estado")).problemas || []); }
+  catch (e) { mostrarError("alerta", e.message); $("alerta").style.display = "block"; }
+  cargarHistorial();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+chatterbox-tts==0.1.7
+soundfile
+# resemble-perth (la marca de agua) aún usa pkg_resources, que setuptools quitó en la 81
+setuptools<81
